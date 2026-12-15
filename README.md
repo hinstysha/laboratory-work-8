@@ -66,6 +66,19 @@ python -m poetry run python -m pytest tests/test_operations.py -v
 
 Тестирование здесь обязательно по варианту. TDD не заявляется: отдельное задание № 4 «TDD для калькулятора» в вариант 1 не входит.
 
+### Средн.3 — задание 5: структура проекта с папкой src
+
+Пакет перенесён из корня в `src/lab8_project`. В `pyproject.toml` указано `packages = [{ include = "lab8_project", from = "src" }]`. Импорты в тестах не меняются: пакет устанавливается Poetry, а не подключается через ручное изменение `sys.path`.
+
+После изменения расположения пакета повторите установку:
+
+```bash
+python -m poetry install
+python -m poetry run python -m pytest -v
+```
+
+Папка `tests` остаётся отдельно от исходного кода. `poetry.lock` не меняет смысл при одном переносе файлов: набор зависимостей остаётся прежним.
+
 ## Структура проекта на этом этапе
 
 ```text
@@ -75,7 +88,7 @@ README.md
 .gitignore
 .flake8
 hooks/pre-commit
-lab8_project/__init__.py
-lab8_project/operations.py
+src/lab8_project/__init__.py
+src/lab8_project/operations.py
 tests/test_operations.py
 ```

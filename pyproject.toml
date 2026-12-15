@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [tool.poetry]
-packages = [{ include = "lab8_project" }]
+packages = [{ include = "lab8_project", from = "src" }]
 
 [dependency-groups]
 dev = [
