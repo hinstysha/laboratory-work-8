@@ -103,6 +103,35 @@ curl -X POST http://127.0.0.1:8000/sum -H "Content-Type: application/json" -d '{
 
 `tests/test_service.py` проверяет маршруты через `TestClient`, без сетевого сервера. HTTPX установлен как зависимость группы разработки. Импорт модуля создаёт объект приложения, но не запускает сервер. Сервис рассчитан на локальное обучение, без публичного развёртывания и авторизации.
 
+### Повыш.2 — задание 4: CLI-утилита через Poetry
+
+Файл `src/lab8_project/cli.py`. `argparse` разбирает команду `add` и два целочисленных аргумента. В `[project.scripts]` файла `pyproject.toml` зарегистрирована точка входа `lab8 = "lab8_project.cli:main"`.
+
+После добавления точки входа повторите установку, чтобы Poetry создал консольную команду:
+
+```bash
+python -m poetry install
+python -m poetry run lab8 add 7 5
+python -m poetry run lab8 add -2 3
+python -m poetry run lab8 --help
+python -m poetry run lab8 --version
+```
+
+Первые две команды вычисления выводят `12` и `1`. Версия утилиты — `0.1.0`. Неполные аргументы и нецелые числа вызывают сообщение argparse и код завершения 2; успешное вычисление завершается кодом 0.
+
+Тесты CLI находятся в `tests/test_cli.py`. Утилита работает независимо от запуска HTTP-сервера, но использует ту же функцию сложения.
+
+## Общая проверка и сборка
+
+```bash
+python -m poetry check
+python -m poetry run python -m pytest -v
+python -m poetry run python -m flake8 .
+python -m poetry build
+```
+
+Poetry создаёт wheel и исходный архив в `dist`; эти сборочные файлы исключены из Git. Публикация в PyPI не требуется и не выполняется.
+
 ## Структура проекта на этом этапе
 
 ```text
@@ -117,4 +146,6 @@ src/lab8_project/operations.py
 tests/test_operations.py
 src/lab8_project/service.py
 tests/test_service.py
+src/lab8_project/cli.py
+tests/test_cli.py
 ```

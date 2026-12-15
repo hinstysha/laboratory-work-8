@@ -11,6 +11,9 @@ dependencies = [
     "uvicorn==0.35.0",
 ]
 
+[project.scripts]
+lab8 = "lab8_project.cli:main"
+
 [tool.poetry]
 packages = [{ include = "lab8_project", from = "src" }]
 
