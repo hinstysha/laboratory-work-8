@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if [ -f pyproject.toml ]; then
+    python -m poetry run python -m flake8 .
+else
+    python -m flake8 .
+fi
