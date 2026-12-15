@@ -14,7 +14,12 @@ packages = [{ include = "lab8_project" }]
 [dependency-groups]
 dev = [
     "flake8==7.3.0",
+    "pytest==8.4.2",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
 
 [build-system]
 requires = ["poetry-core>=2.2.0,<3.0.0"]
