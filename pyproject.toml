@@ -1,0 +1,21 @@
+[project]
+name = "laboratory-work-8"
+version = "0.1.0"
+description = "Лабораторная работа № 8, вариант 1"
+authors = [{ name = "Хандак Андрей Александрович" }]
+readme = "README.md"
+requires-python = ">=3.9,<4.0"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{ include = "lab8_project" }]
+
+[dependency-groups]
+dev = [
+    "flake8==7.3.0",
+]
+
+[build-system]
+requires = ["poetry-core>=2.2.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
