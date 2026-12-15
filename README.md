@@ -79,6 +79,30 @@ python -m poetry run python -m pytest -v
 
 Папка `tests` остаётся отдельно от исходного кода. `poetry.lock` не меняет смысл при одном переносе файлов: набор зависимостей остаётся прежним.
 
+### Повыш.1 — задание 1: мини-микросервис FastAPI
+
+Файл `src/lab8_project/service.py`. Это отдельный запускаемый HTTP-сервис сложения без базы данных и изменяемого состояния. Он использует общую функцию из `operations.py`.
+
+- `GET /health` возвращает `{"status": "ok"}`.
+- `POST /sum` принимает JSON с целыми `left` и `right` и возвращает `{"result": ...}`.
+- Pydantic описывает запрос и ответ. Строки, дробные числа, bool, лишние или отсутствующие поля отклоняются кодом 422.
+
+```bash
+python -m poetry run uvicorn lab8_project.service:app --host 127.0.0.1 --port 8000
+```
+
+Откройте http://127.0.0.1:8000/docs для интерактивного описания API или http://127.0.0.1:8000/health для проверки состояния. Для остановки сервера нажмите `Ctrl+C`.
+
+Пример запроса в Git Bash:
+
+```bash
+curl -X POST http://127.0.0.1:8000/sum -H "Content-Type: application/json" -d '{"left": 7, "right": 5}'
+```
+
+Ожидается `{"result":12}`. `/docs` — веб-интерфейс Swagger UI: его стандартные JS/CSS загружаются из CDN и требуют интернета. Сами HTTP-маршруты и запросы curl работают локально без этого интерфейса.
+
+`tests/test_service.py` проверяет маршруты через `TestClient`, без сетевого сервера. HTTPX установлен как зависимость группы разработки. Импорт модуля создаёт объект приложения, но не запускает сервер. Сервис рассчитан на локальное обучение, без публичного развёртывания и авторизации.
+
 ## Структура проекта на этом этапе
 
 ```text
@@ -91,4 +115,6 @@ hooks/pre-commit
 src/lab8_project/__init__.py
 src/lab8_project/operations.py
 tests/test_operations.py
+src/lab8_project/service.py
+tests/test_service.py
 ```

@@ -6,6 +6,9 @@ authors = [{ name = "Хандак Андрей Александрович" }]
 readme = "README.md"
 requires-python = ">=3.9,<4.0"
 dependencies = [
+    "fastapi==0.116.1",
+    "pydantic==2.11.7",
+    "uvicorn==0.35.0",
 ]
 
 [tool.poetry]
@@ -15,6 +18,7 @@ packages = [{ include = "lab8_project", from = "src" }]
 dev = [
     "flake8==7.3.0",
     "pytest==8.4.2",
+    "httpx==0.28.1",
 ]
 
 [tool.pytest.ini_options]
